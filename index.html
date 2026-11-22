@@ -3092,29 +3092,29 @@
   <!-- Table Reservation Modal (Book Now) -->
   <div class="res-modal-overlay" id="reservationModalOverlay" role="dialog" aria-modal="true" aria-labelledby="resModalTitle">
     <div class="res-modal-card">
-      <button type="button" class="res-close-btn" id="btnResCloseModal" title="Close Reservation Window" aria-label="Close">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+      <button type="button" class="res-close-btn" id="btnResCloseModal" title="Close Reservation Window" aria-label="Close reservation window">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
       </button>
 
       <div class="res-modal-header">
-        <div class="res-badge-icon">📅</div>
+        <div class="res-badge-icon" aria-hidden="true">📅</div>
         <h2 class="res-modal-title" id="resModalTitle">Reserve a Table</h2>
         <p class="res-modal-subtitle">Absolute Bar &amp; Lounge &bull; VIP Dining Experience</p>
       </div>
 
       <!-- Stepper Indicator -->
-      <div class="res-stepper">
+      <div class="res-stepper" aria-hidden="true">
         <span class="res-step-pill active" id="resPillStep1">1. Details</span>
         <span class="res-step-pill" id="resPillStep2">2. SMS OTP</span>
         <span class="res-step-pill" id="resPillStep3">3. Confirmed</span>
       </div>
 
       <!-- Error Alert Box -->
-      <div class="res-error-box" id="resErrorBox" style="display: none;">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <div class="res-error-box" id="resErrorBox" role="alert" aria-live="polite" style="display: none;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <circle cx="12" cy="12" r="10"></circle>
           <line x1="12" y1="8" x2="12" y2="12"></line>
           <line x1="12" y1="16" x2="12.01" y2="16"></line>
@@ -3126,12 +3126,12 @@
       <div id="resStepDetails">
         <div class="res-form-group">
           <label class="res-label" for="resGuestName">Full Name <span class="req">*</span></label>
-          <input type="text" id="resGuestName" class="res-input" placeholder="e.g. Rahul Sharma" autocomplete="name" required>
+          <input type="text" id="resGuestName" class="res-input" placeholder="e.g. Rahul Sharma" autocomplete="name" aria-required="true" required>
         </div>
 
         <div class="res-form-group">
           <label class="res-label">Number of Guests <span class="req">*</span></label>
-          <div class="res-chips-grid" id="resGuestChips">
+          <div class="res-chips-grid" id="resGuestChips" role="group" aria-label="Quick guest count selector">
             <button type="button" class="res-chip" data-guests="1">1 Guest</button>
             <button type="button" class="res-chip active" data-guests="2">2 Guests</button>
             <button type="button" class="res-chip" data-guests="3">3 Guests</button>
@@ -3142,7 +3142,7 @@
             <button type="button" class="res-chip" data-guests="10">10+ Guests</button>
           </div>
           <div style="display: flex; align-items: center; gap: 8px;">
-            <input type="number" id="resGuestCount" class="res-input" min="1" max="50" value="2" placeholder="Custom" style="max-width: 140px; padding: 9px 12px; font-size: 0.88rem;">
+            <input type="number" id="resGuestCount" class="res-input" min="1" max="50" value="2" placeholder="Custom" aria-label="Number of Guests" aria-required="true" style="max-width: 140px; padding: 9px 12px; font-size: 0.88rem;">
             <span style="font-size: 0.8rem; color: var(--text-muted);">Guests (1 to 50)</span>
           </div>
         </div>
@@ -3150,11 +3150,11 @@
         <div class="res-grid-row res-form-group">
           <div>
             <label class="res-label" for="resDateInput">Date of Reservation <span class="req">*</span></label>
-            <input type="date" id="resDateInput" class="res-input" required>
+            <input type="date" id="resDateInput" class="res-input" aria-required="true" required>
           </div>
           <div>
             <label class="res-label" for="resTimeSlot">Time Slot (30-min slots) <span class="req">*</span></label>
-            <select id="resTimeSlot" class="res-select" required>
+            <select id="resTimeSlot" class="res-select" aria-required="true" required>
               <optgroup label="Lunch / Afternoon">
                 <option value="11:00 AM">11:00 AM</option>
                 <option value="11:30 AM">11:30 AM</option>
@@ -3192,8 +3192,8 @@
         <div class="res-form-group">
           <label class="res-label" for="resMobileInput">Mobile Number (For SMS Confirmation) <span class="req">*</span></label>
           <div class="res-phone-wrap">
-            <span class="res-phone-prefix">🇮🇳 +91</span>
-            <input type="tel" id="resMobileInput" class="res-phone-input" placeholder="Enter 10-digit mobile number" maxlength="10" inputmode="tel" required>
+            <span class="res-phone-prefix" aria-hidden="true">🇮🇳 +91</span>
+            <input type="tel" id="resMobileInput" class="res-phone-input" placeholder="Enter 10-digit mobile number" maxlength="10" inputmode="tel" aria-required="true" required>
           </div>
           <span style="display:block; font-size:0.72rem; color:var(--text-muted); margin-top:4px;">We will send a 4-digit SMS OTP to confirm this reservation.</span>
         </div>
@@ -3215,7 +3215,7 @@
         </div>
 
         <div style="text-align: center; margin: 18px 0;">
-          <input type="text" id="resOtpInput" class="res-otp-input" placeholder="••••" maxlength="4" inputmode="numeric" autocomplete="one-time-code">
+          <input type="text" id="resOtpInput" class="res-otp-input" placeholder="••••" maxlength="4" inputmode="numeric" autocomplete="one-time-code" aria-label="4-digit SMS verification code" aria-required="true">
         </div>
 
         <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.82rem; margin-bottom: 16px; padding: 0 4px;">
@@ -4336,15 +4336,20 @@
 
     // Keyboard support
     window.addEventListener('keydown', (e) => {
-      if (lightbox.classList.contains('active')) {
+      if (lightbox && lightbox.classList.contains('active')) {
         if (e.key === 'Escape') closeLightbox();
         if (e.key === 'ArrowLeft') showPrev();
         if (e.key === 'ArrowRight') showNext();
       }
-      if (ageModalOverlay.classList.contains('active')) {
+      if (ageModalOverlay && ageModalOverlay.classList.contains('active')) {
         if (e.key === 'Escape') {
           closeAgeModal();
           if (currentMenuType === 'food') showFoodMenu();
+        }
+      }
+      if (resModalOverlay && resModalOverlay.classList.contains('active')) {
+        if (e.key === 'Escape') {
+          closeReservationModal();
         }
       }
     });
@@ -4470,7 +4475,10 @@
       }
     }
 
+    let lastActiveElementBeforeReservation = null;
+
     function openReservationModal() {
+      lastActiveElementBeforeReservation = document.activeElement;
       hideResError();
       initReservationDatePicker();
       if (resStepDetails) resStepDetails.style.display = 'block';
@@ -4503,6 +4511,9 @@
       }
       clearInterval(resResendInterval);
       hideResError();
+      if (lastActiveElementBeforeReservation && typeof lastActiveElementBeforeReservation.focus === 'function') {
+        lastActiveElementBeforeReservation.focus();
+      }
     }
 
     // Guest chips click handler
