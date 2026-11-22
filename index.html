@@ -3126,7 +3126,7 @@
       <div id="resStepDetails">
         <div class="res-form-group">
           <label class="res-label" for="resGuestName">Full Name <span class="req">*</span></label>
-          <input type="text" id="resGuestName" class="res-input" placeholder="e.g. Rahul Sharma" autocomplete="name" aria-required="true" required>
+          <input type="text" id="resGuestName" class="res-input" placeholder="e.g. Rahul Sharma" autocomplete="name" spellcheck="false" aria-required="true" required>
         </div>
 
         <div class="res-form-group">
@@ -3193,7 +3193,7 @@
           <label class="res-label" for="resMobileInput">Mobile Number (For SMS Confirmation) <span class="req">*</span></label>
           <div class="res-phone-wrap">
             <span class="res-phone-prefix" aria-hidden="true">🇮🇳 +91</span>
-            <input type="tel" id="resMobileInput" class="res-phone-input" placeholder="Enter 10-digit mobile number" maxlength="10" inputmode="tel" aria-required="true" required>
+            <input type="tel" id="resMobileInput" class="res-phone-input" placeholder="Enter 10-digit mobile number" maxlength="10" inputmode="tel" autocapitalize="none" autocorrect="off" spellcheck="false" aria-required="true" required>
           </div>
           <span style="display:block; font-size:0.72rem; color:var(--text-muted); margin-top:4px;">We will send a 4-digit SMS OTP to confirm this reservation.</span>
         </div>
@@ -3215,7 +3215,7 @@
         </div>
 
         <div style="text-align: center; margin: 18px 0;">
-          <input type="text" id="resOtpInput" class="res-otp-input" placeholder="••••" maxlength="4" inputmode="numeric" autocomplete="one-time-code" aria-label="4-digit SMS verification code" aria-required="true">
+          <input type="text" id="resOtpInput" class="res-otp-input" placeholder="••••" maxlength="4" inputmode="numeric" autocomplete="one-time-code" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="4-digit SMS verification code" aria-required="true">
         </div>
 
         <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.82rem; margin-bottom: 16px; padding: 0 4px;">
