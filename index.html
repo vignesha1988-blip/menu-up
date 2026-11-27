@@ -4479,9 +4479,9 @@
         slots: new Set([
           '05:00 PM', '05:30 PM', '06:00 PM', '06:30 PM',
           '07:00 PM', '07:30 PM', '08:00 PM', '08:30 PM',
-          '09:00 PM', '09:30 PM'
+          '09:00 PM'
         ]),
-        notice: 'Slots from 05:00 PM – 09:30 PM are closed for reservations on this date.'
+        notice: 'Slots from 05:00 PM – 09:00 PM are closed for reservations on this date.'
       }
     };
 
@@ -4503,7 +4503,7 @@
       const currentOpt = resTimeSlot.options[resTimeSlot.selectedIndex];
       if (!currentOpt || currentOpt.disabled) {
         const preferredOpt =
-          options.find(opt => !opt.disabled && opt.value === '10:00 PM') ||
+          options.find(opt => !opt.disabled && opt.value === '09:30 PM') ||
           options.find(opt => !opt.disabled);
         if (preferredOpt) {
           resTimeSlot.value = preferredOpt.value;
