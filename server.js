@@ -18,7 +18,8 @@ const {
   recordEmailSent,
   escapeHtml,
   sanitizeHeader,
-  ALLOWED_TIME_SLOTS
+  ALLOWED_TIME_SLOTS,
+  isTimeSlotClosed
 } = require('./lib/otp-security');
 
 // Load .env.local
@@ -406,6 +407,12 @@ const server = http.createServer(async (req, res) => {
       const cleanTime = String(time || '').trim();
       if (!ALLOWED_TIME_SLOTS.has(cleanTime)) {
         return sendJson(res, 400, { success: false, message: 'Please select a valid 30-minute time slot from the list.' });
+      }
+      if (isTimeSlotClosed(date, cleanTime)) {
+        return sendJson(res, 400, {
+          success: false,
+          message: 'Reservations for this time slot are closed on the selected date. Please choose another available slot.'
+        });
       }
 
       // 6. Special requests sanitization

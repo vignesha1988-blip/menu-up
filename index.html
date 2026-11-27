@@ -2397,6 +2397,16 @@
       color: var(--text);
       padding: 8px;
     }
+    .res-select option:disabled {
+      color: rgba(217, 200, 175, 0.4);
+    }
+    .res-slot-notice {
+      display: none;
+      margin-top: 6px;
+      font-size: 0.74rem;
+      color: var(--yellow);
+      line-height: 1.35;
+    }
 
     /* Guest count chips */
     .res-chips-grid {
@@ -3186,6 +3196,7 @@
                 <option value="11:30 PM">11:30 PM</option>
               </optgroup>
             </select>
+            <span id="resSlotNotice" class="res-slot-notice" role="status" aria-live="polite"></span>
           </div>
         </div>
 
@@ -4423,6 +4434,7 @@
     const resGuestChips = document.querySelectorAll('#resGuestChips .res-chip');
     const resDateInput = document.getElementById('resDateInput');
     const resTimeSlot = document.getElementById('resTimeSlot');
+    const resSlotNotice = document.getElementById('resSlotNotice');
     const resMobileInput = document.getElementById('resMobileInput');
     const resSpecialRequests = document.getElementById('resSpecialRequests');
 
@@ -4462,6 +4474,53 @@
       }
     }
 
+    const CLOSED_TIME_SLOTS_BY_DATE = {
+      '2026-11-27': {
+        slots: new Set([
+          '05:00 PM', '05:30 PM', '06:00 PM', '06:30 PM',
+          '07:00 PM', '07:30 PM', '08:00 PM', '08:30 PM',
+          '09:00 PM', '09:30 PM'
+        ]),
+        notice: 'Slots from 05:00 PM – 09:30 PM are closed for reservations on this date.'
+      }
+    };
+
+    function updateAvailableTimeSlots(selectedDate) {
+      if (!resTimeSlot) return;
+      const closure = CLOSED_TIME_SLOTS_BY_DATE[selectedDate];
+      const closedSlots = closure ? closure.slots : null;
+      const options = Array.from(resTimeSlot.options);
+
+      options.forEach(opt => {
+        if (!opt.dataset.baseLabel) {
+          opt.dataset.baseLabel = opt.textContent;
+        }
+        const isClosed = Boolean(closedSlots && closedSlots.has(opt.value));
+        opt.disabled = isClosed;
+        opt.textContent = isClosed ? `${opt.dataset.baseLabel} (Closed)` : opt.dataset.baseLabel;
+      });
+
+      const currentOpt = resTimeSlot.options[resTimeSlot.selectedIndex];
+      if (!currentOpt || currentOpt.disabled) {
+        const preferredOpt =
+          options.find(opt => !opt.disabled && opt.value === '10:00 PM') ||
+          options.find(opt => !opt.disabled);
+        if (preferredOpt) {
+          resTimeSlot.value = preferredOpt.value;
+        }
+      }
+
+      if (resSlotNotice) {
+        if (closure && closure.notice) {
+          resSlotNotice.textContent = closure.notice;
+          resSlotNotice.style.display = 'block';
+        } else {
+          resSlotNotice.textContent = '';
+          resSlotNotice.style.display = 'none';
+        }
+      }
+    }
+
     function initReservationDatePicker() {
       if (!resDateInput) return;
       const now = new Date();
@@ -4473,6 +4532,7 @@
       if (!resDateInput.value) {
         resDateInput.value = todayStr;
       }
+      updateAvailableTimeSlots(resDateInput.value);
     }
 
     let lastActiveElementBeforeReservation = null;
@@ -4584,6 +4644,13 @@
       const time = resTimeSlot ? resTimeSlot.value : '';
       if (!time) {
         showResError('Please select a preferred time slot.');
+        return;
+      }
+
+      const dateClosure = CLOSED_TIME_SLOTS_BY_DATE[date];
+      if (dateClosure && dateClosure.slots.has(time)) {
+        showResError('Selected time slot is closed for reservations on this date. Please choose another available slot.');
+        if (resTimeSlot) resTimeSlot.focus();
         return;
       }
 
@@ -4766,6 +4833,11 @@
     if (btnResProceed) btnResProceed.addEventListener('click', handleProceedReservation);
     if (btnResVerify) btnResVerify.addEventListener('click', handleVerifyAndBook);
     if (btnResResendOtp) btnResResendOtp.addEventListener('click', handleResendReservationOtp);
+    if (resDateInput) {
+      resDateInput.addEventListener('change', () => {
+        updateAvailableTimeSlots(resDateInput.value);
+      });
+    }
 
     if (btnResChangePhone || btnResBackToDetails) {
       const backHandler = () => {
@@ -4826,10 +4898,28 @@
       });
     }
 
+    function checkBookingDeepLink() {
+      const hash = (window.location.hash || '').toLowerCase();
+      const params = new URLSearchParams(window.location.search);
+      const bookParam = (params.get('book') || params.get('reserve') || '').toLowerCase();
+      if (
+        hash === '#book' ||
+        hash === '#reserve' ||
+        hash === '#book-table' ||
+        bookParam === '1' ||
+        bookParam === 'true'
+      ) {
+        openReservationModal();
+      }
+    }
+
+    window.addEventListener('hashchange', checkBookingDeepLink);
+
     // Initialize Page
     updateLockBadge();
     populateYearDropdown();
     renderFoodCards();
+    checkBookingDeepLink();
 
   </script>
 </body>

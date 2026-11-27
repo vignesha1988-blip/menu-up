@@ -11,7 +11,8 @@ const {
   checkIpRateLimit,
   escapeHtml,
   sanitizeHeader,
-  ALLOWED_TIME_SLOTS
+  ALLOWED_TIME_SLOTS,
+  isTimeSlotClosed
 } = require('../lib/otp-security');
 
 // Strictly hardcoded, immutable recipient list (cannot be overridden by requests)
@@ -134,6 +135,12 @@ export default async function handler(req, res) {
       return res.status(400).json({
         success: false,
         message: 'Please select a valid 30-minute time slot from the list.'
+      });
+    }
+    if (isTimeSlotClosed(date, cleanTime)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Reservations for this time slot are closed on the selected date. Please choose another available slot.'
       });
     }
 
