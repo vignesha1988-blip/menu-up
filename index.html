@@ -2651,6 +2651,36 @@
     .res-summary-table tr:last-child td {
       border-bottom: none;
     }
+    .res-confirm-download-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: linear-gradient(135deg, #f3df95 0%, #d4af37 55%, #b58d24 100%);
+      color: #190306;
+      font-weight: 800;
+      padding: 13px 18px;
+      border-radius: 12px;
+      border: 1px solid #f7e7a9;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.92rem;
+      letter-spacing: 0.3px;
+      margin-top: 10px;
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.32);
+      transition: all 0.2s ease;
+    }
+    .res-confirm-download-btn:hover {
+      background: linear-gradient(135deg, #f9e9b0 0%, #e0be4b 55%, #c49b2d 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.48);
+    }
+    .res-confirm-download-btn:disabled {
+      opacity: 0.7;
+      cursor: wait;
+      transform: none;
+    }
     .res-confirm-wa-btn {
       display: flex;
       align-items: center;
@@ -2943,16 +2973,16 @@
 
       <!-- Categories Scroll -->
       <div class="filter-scroll" id="liquorFilterContainer">
-        <button class="filter-chip active" data-category="all">All Spirits (100)</button>
+        <button class="filter-chip active" data-category="all">All Spirits (104)</button>
         <button class="filter-chip" data-category="beer">Beer (19)</button>
-        <button class="filter-chip" data-category="whisky">Whisky (31)</button>
-        <button class="filter-chip" data-category="brandy">Brandy (21)</button>
+        <button class="filter-chip" data-category="whisky">Whisky (30)</button>
+        <button class="filter-chip" data-category="brandy">Brandy (22)</button>
         <button class="filter-chip" data-category="vodka">Vodka (6)</button>
         <button class="filter-chip" data-category="gin">Gin (6)</button>
-        <button class="filter-chip" data-category="rum">Rum (4)</button>
+        <button class="filter-chip" data-category="rum">Rum (5)</button>
         <button class="filter-chip" data-category="tequila">Tequila (1)</button>
-        <button class="filter-chip" data-category="liqueur">Liqueur (1)</button>
-        <button class="filter-chip" data-category="mixers">Mixers &amp; Soft Drinks (7)</button>
+        <button class="filter-chip" data-category="liqueur">Liqueur (2)</button>
+        <button class="filter-chip" data-category="mixers">Mixers &amp; Soft Drinks (9)</button>
         <button class="filter-chip" data-category="cigarettes">Cigarettes (4)</button>
       </div>
     </div>
@@ -2976,7 +3006,7 @@
     <div id="liquorMenuView" style="display: none;">
       <div class="liquor-stats-bar">
         <div class="liquor-stats-left">
-          <span class="liquor-stats-count" id="liquorStatsCount">Showing 100 items</span>
+          <span class="liquor-stats-count" id="liquorStatsCount">Showing 104 spirits &amp; items</span>
           <span class="liquor-live-badge"><span class="live-dot"></span> Live Bar Pricing</span>
         </div>
         <button type="button" class="liquor-lock-action-btn" id="btnLockLiquor">
@@ -3272,6 +3302,15 @@
           </tr>
         </table>
 
+        <button type="button" id="btnResDownloadPass" class="res-confirm-download-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span id="btnResDownloadPassText">Download Confirmation Pass</span>
+        </button>
+
         <a href="#" id="resWhatsappShareBtn" target="_blank" rel="noopener noreferrer" class="res-confirm-wa-btn">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.18-2.587-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.275.072.376-.044c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824zm-3.423-10.416c-4.406 0-7.989 3.582-7.99 7.99 0 1.41.368 2.784 1.066 3.993l-1.134 4.143 4.241-1.113c1.168.637 2.483.973 3.817.973 4.407 0 7.99-3.583 7.99-7.991 0-4.408-3.583-7.996-7.99-7.996z"/>
@@ -3467,7 +3506,7 @@
     <p>Absolute Bar &amp; Lounge &bull; Enjoy your dining experience</p>
   </footer>
 
-  <script src="liquor-data.js"></script>
+  <script src="liquor-data.js?v=3"></script>
   <script>
     // Food Menu Pages (Visual Image Cards with WebP & JPG fallback)
     const menuPages = [
@@ -4455,11 +4494,14 @@
     const resSumTime = document.getElementById('resSumTime');
     const resSumMobile = document.getElementById('resSumMobile');
     const resWhatsappShareBtn = document.getElementById('resWhatsappShareBtn');
+    const btnResDownloadPass = document.getElementById('btnResDownloadPass');
+    const btnResDownloadPassText = document.getElementById('btnResDownloadPassText');
     const btnResDone = document.getElementById('btnResDone');
 
     let resCurrentPhone = '';
     let resVerificationToken = '';
     let resResendInterval = null;
+    let resConfirmedBooking = null;
 
     function showResError(msg) {
       if (resErrorBox && resErrorMsg) {
@@ -4482,6 +4524,17 @@
           '09:00 PM'
         ]),
         notice: 'Slots from 05:00 PM – 09:00 PM are closed for reservations on this date.'
+      },
+      '2026-12-05': {
+        slots: new Set([
+          '11:00 AM', '11:30 AM', '12:00 PM', '12:30 PM',
+          '01:00 PM', '01:30 PM', '02:00 PM', '02:30 PM',
+          '03:00 PM', '03:30 PM', '04:00 PM', '04:30 PM',
+          '05:00 PM', '05:30 PM', '06:00 PM', '06:30 PM',
+          '07:00 PM', '07:30 PM', '08:00 PM', '08:30 PM',
+          '09:00 PM', '09:30 PM'
+        ]),
+        notice: 'All reservation slots up to 09:30 PM are closed today. Slots from 10:00 PM onwards are available.'
       }
     };
 
@@ -4539,6 +4592,7 @@
 
     function openReservationModal() {
       lastActiveElementBeforeReservation = document.activeElement;
+      resConfirmedBooking = null;
       hideResError();
       initReservationDatePicker();
       if (resStepDetails) resStepDetails.style.display = 'block';
@@ -4751,14 +4805,25 @@
           if (resPillStep3) resPillStep3.className = 'res-step-pill completed';
 
           const bkg = data.booking || {};
-          if (resConfirmedBookingId) resConfirmedBookingId.textContent = bkg.bookingId || 'ABNL-RES';
-          if (resSumName) resSumName.textContent = bkg.name || payload.name;
-          if (resSumGuests) resSumGuests.textContent = `${bkg.guests || payload.guests} Guests`;
-          if (resSumDate) resSumDate.textContent = bkg.date || payload.date;
-          if (resSumTime) resSumTime.textContent = bkg.time || payload.time;
+          const confirmedGuestCount = parseInt(bkg.guests || payload.guests, 10) || 1;
+          resConfirmedBooking = {
+            bookingId: bkg.bookingId || 'ABNL-RES',
+            name: bkg.name || payload.name,
+            guests: confirmedGuestCount,
+            date: bkg.date || payload.date,
+            time: bkg.time || payload.time,
+            mobile: resCurrentPhone,
+            specialRequests: bkg.specialRequests !== undefined ? bkg.specialRequests : (payload.specialRequests || '')
+          };
+
+          if (resConfirmedBookingId) resConfirmedBookingId.textContent = resConfirmedBooking.bookingId;
+          if (resSumName) resSumName.textContent = resConfirmedBooking.name;
+          if (resSumGuests) resSumGuests.textContent = `${confirmedGuestCount} ${confirmedGuestCount > 1 ? 'Guests' : 'Guest'}`;
+          if (resSumDate) resSumDate.textContent = resConfirmedBooking.date;
+          if (resSumTime) resSumTime.textContent = resConfirmedBooking.time;
           if (resSumMobile) resSumMobile.textContent = `+91 ${resCurrentPhone}`;
 
-          const waText = encodeURIComponent(`Hi Absolute Bar & Lounge, I have reserved a table (${bkg.bookingId || 'ABNL-RES'}) for ${bkg.guests || payload.guests} guests on ${bkg.date || payload.date} at ${bkg.time || payload.time}. Name: ${bkg.name || payload.name}.`);
+          const waText = encodeURIComponent(`Hi Absolute Bar & Lounge, I have reserved a table (${resConfirmedBooking.bookingId}) for ${confirmedGuestCount} ${confirmedGuestCount > 1 ? 'guests' : 'guest'} on ${resConfirmedBooking.date} at ${resConfirmedBooking.time}. Name: ${resConfirmedBooking.name}.`);
           if (resWhatsappShareBtn) {
             resWhatsappShareBtn.href = `https://wa.me/918110003883?text=${waText}`;
           }
@@ -4827,8 +4892,326 @@
     if (heroBookTableBtn) heroBookTableBtn.addEventListener('click', openReservationModal);
     if (headerBookBtn) headerBookBtn.addEventListener('click', openReservationModal);
     if (fabBookBtn) fabBookBtn.addEventListener('click', openReservationModal);
+    function drawRoundedRectPath(ctx, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.arcTo(x + w, y, x + w, y + h, radius);
+      ctx.arcTo(x + w, y + h, x, y + h, radius);
+      ctx.arcTo(x, y + h, x, y, radius);
+      ctx.arcTo(x, y, x + w, y, radius);
+      ctx.closePath();
+    }
+
+    function formatBookingDatePretty(dateStr) {
+      if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return dateStr || '-';
+      const parts = dateStr.split('-').map(Number);
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      if (isNaN(d.getTime())) return dateStr;
+      return d.toLocaleDateString('en-IN', {
+        weekday: 'short',
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric'
+      });
+    }
+
+    function wrapCanvasLines(ctx, text, maxWidth, maxLines) {
+      const words = String(text || '').trim().split(/\s+/);
+      const lines = [];
+      let current = '';
+      for (const word of words) {
+        const test = current ? `${current} ${word}` : word;
+        if (ctx.measureText(test).width <= maxWidth) {
+          current = test;
+        } else {
+          if (current) lines.push(current);
+          current = word;
+          if (lines.length === maxLines - 1) break;
+        }
+      }
+      if (current && lines.length < maxLines) lines.push(current);
+      if (lines.length === maxLines && words.length > 0) {
+        let last = lines[maxLines - 1];
+        while (last.length > 3 && ctx.measureText(last + '…').width > maxWidth) {
+          last = last.slice(0, -1);
+        }
+        if (last !== lines[maxLines - 1]) lines[maxLines - 1] = last + '…';
+      }
+      return lines;
+    }
+
+    function loadOptionalImage(src) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+    }
+
+    async function handleDownloadReservationPass() {
+      const booking = resConfirmedBooking || {
+        bookingId: (resConfirmedBookingId && resConfirmedBookingId.textContent) || 'ABNL-RES',
+        name: (resSumName && resSumName.textContent) || '-',
+        guests: parseInt((resSumGuests && resSumGuests.textContent) || '1', 10) || 1,
+        date: (resSumDate && resSumDate.textContent) || '-',
+        time: (resSumTime && resSumTime.textContent) || '-',
+        mobile: resCurrentPhone || ((resSumMobile && resSumMobile.textContent) || '').replace(/^\+91\s*/, ''),
+        specialRequests: (resSpecialRequests && resSpecialRequests.value.trim()) || ''
+      };
+
+      if (btnResDownloadPass) btnResDownloadPass.disabled = true;
+      if (btnResDownloadPassText) btnResDownloadPassText.textContent = 'Generating Pass...';
+
+      try {
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+
+        const logoImg = await loadOptionalImage('logo.webp');
+        const hasRequests = Boolean(booking.specialRequests && booking.specialRequests.trim());
+
+        const width = 1080;
+        const height = hasRequests ? 1420 : 1320;
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+
+        // Outer dark background
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, height);
+        bgGrad.addColorStop(0, '#0e0204');
+        bgGrad.addColorStop(0.5, '#190306');
+        bgGrad.addColorStop(1, '#090102');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, width, height);
+
+        // Main card container
+        const cardX = 56;
+        const cardY = 56;
+        const cardW = width - 112;
+        const cardH = height - 112;
+
+        ctx.save();
+        drawRoundedRectPath(ctx, cardX, cardY, cardW, cardH, 34);
+        ctx.fillStyle = '#190306';
+        ctx.fill();
+        ctx.clip();
+
+        // Header crimson gradient
+        const headerH = 260;
+        const headerGrad = ctx.createLinearGradient(cardX, cardY, cardX + cardW, cardY + headerH);
+        headerGrad.addColorStop(0, '#7a0c14');
+        headerGrad.addColorStop(1, '#3a060a');
+        ctx.fillStyle = headerGrad;
+        ctx.fillRect(cardX, cardY, cardW, headerH);
+
+        // Subtle gold header divider
+        ctx.fillStyle = '#d4af37';
+        ctx.fillRect(cardX, cardY + headerH - 3, cardW, 3);
+
+        // Logo or brand heading
+        let titleBaseY = cardY + 118;
+        if (logoImg && logoImg.naturalWidth > 0) {
+          const maxLogoW = 240;
+          const maxLogoH = 88;
+          const ratio = Math.min(maxLogoW / logoImg.naturalWidth, maxLogoH / logoImg.naturalHeight);
+          const drawW = logoImg.naturalWidth * ratio;
+          const drawH = logoImg.naturalHeight * ratio;
+          ctx.drawImage(logoImg, (width - drawW) / 2, cardY + 34, drawW, drawH);
+          titleBaseY = cardY + 166;
+        }
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#f3df95';
+        ctx.font = '700 40px "Cinzel", Georgia, serif';
+        ctx.fillText('ABSOLUTE BAR & LOUNGE', width / 2, titleBaseY);
+
+        ctx.fillStyle = '#d9c8af';
+        ctx.font = '600 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.fillText('TABLE RESERVATION CONFIRMATION PASS', width / 2, titleBaseY + 42);
+
+        // Verified status pill
+        const pillW = 430;
+        const pillH = 54;
+        const pillX = (width - pillW) / 2;
+        const pillY = cardY + headerH + 42;
+        drawRoundedRectPath(ctx, pillX, pillY, pillW, pillH, 27);
+        ctx.fillStyle = 'rgba(37, 211, 102, 0.14)';
+        ctx.fill();
+        ctx.strokeStyle = '#25D366';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = '#25D366';
+        ctx.font = '700 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.fillText('✓  CONFIRMED RESERVATION', width / 2, pillY + 35);
+
+        // Booking ID dashed box
+        const idBoxW = 540;
+        const idBoxH = 114;
+        const idBoxX = (width - idBoxW) / 2;
+        const idBoxY = pillY + pillH + 34;
+        drawRoundedRectPath(ctx, idBoxX, idBoxY, idBoxW, idBoxH, 20);
+        ctx.fillStyle = 'rgba(212, 175, 55, 0.12)';
+        ctx.fill();
+        ctx.save();
+        ctx.setLineDash([10, 7]);
+        ctx.strokeStyle = '#d4af37';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = '#d9c8af';
+        ctx.font = '600 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.fillText('BOOKING ID', width / 2, idBoxY + 38);
+
+        ctx.fillStyle = '#f7e7a9';
+        ctx.font = '800 44px "Courier New", Courier, monospace';
+        ctx.fillText(String(booking.bookingId || 'ABNL-RES'), width / 2, idBoxY + 90);
+
+        // Details table panel
+        const rows = [
+          ['Guest Name', String(booking.name || '-')],
+          ['Party Size', `${booking.guests} ${booking.guests > 1 ? 'Guests' : 'Guest'}`],
+          ['Date', formatBookingDatePretty(booking.date)],
+          ['Time Slot', String(booking.time || '-')],
+          ['Mobile', booking.mobile ? `+91 ${booking.mobile}` : '-']
+        ];
+        if (hasRequests) {
+          rows.push(['Special Requests', booking.specialRequests.trim()]);
+        }
+
+        const tableX = cardX + 54;
+        const tableY = idBoxY + idBoxH + 40;
+        const tableW = cardW - 108;
+        const rowH = 82;
+        const extraReqH = hasRequests ? 44 : 0;
+        const tableH = rows.length * rowH + extraReqH;
+
+        drawRoundedRectPath(ctx, tableX, tableY, tableW, tableH, 20);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.035)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(212, 175, 55, 0.28)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        let curY = tableY;
+        rows.forEach((row, idx) => {
+          const isReq = row[0] === 'Special Requests';
+          const thisRowH = isReq ? rowH + extraReqH : rowH;
+
+          if (idx > 0) {
+            ctx.beginPath();
+            ctx.moveTo(tableX + 26, curY);
+            ctx.lineTo(tableX + tableW - 26, curY);
+            ctx.strokeStyle = 'rgba(212, 175, 55, 0.16)';
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+          }
+
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#d4af37';
+          ctx.font = '700 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+          ctx.fillText(row[0], tableX + 32, curY + 50);
+
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#ffffff';
+          if (isReq) {
+            ctx.font = '600 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            const lines = wrapCanvasLines(ctx, row[1], tableW * 0.56, 3);
+            lines.forEach((line, lineIdx) => {
+              ctx.fillText(line, tableX + tableW - 32, curY + 44 + lineIdx * 30);
+            });
+          } else {
+            ctx.font = '700 26px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            const valText = wrapCanvasLines(ctx, row[1], tableW * 0.56, 1)[0] || row[1];
+            ctx.fillText(valText, tableX + tableW - 32, curY + 50);
+          }
+
+          curY += thisRowH;
+        });
+
+        // Footer instructions & contact
+        const footerY = cardY + cardH - 142;
+        ctx.beginPath();
+        ctx.moveTo(cardX + 54, footerY - 22);
+        ctx.lineTo(cardX + cardW - 54, footerY - 22);
+        ctx.strokeStyle = 'rgba(212, 175, 55, 0.24)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#f3df95';
+        ctx.font = '600 23px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.fillText('Please present this pass at the lounge entrance', width / 2, footerY + 20);
+
+        ctx.fillStyle = '#d9c8af';
+        ctx.font = '500 21px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.fillText('Call / WhatsApp: +91 8110003883  •  menu-up-abnl.vercel.app', width / 2, footerY + 62);
+
+        ctx.fillStyle = '#a89582';
+        ctx.font = '500 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.fillText('Phone verified via SMS OTP', width / 2, footerY + 98);
+
+        ctx.restore();
+
+        // Outer gold card border
+        drawRoundedRectPath(ctx, cardX, cardY, cardW, cardH, 34);
+        ctx.strokeStyle = '#d4af37';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        const safeFileId = String(booking.bookingId || 'ABNL-RES').replace(/[^a-zA-Z0-9_-]/g, '');
+        const fileName = `Absolute-Booking-${safeFileId}.png`;
+
+        const triggerDownload = (href, revokeAfter) => {
+          const link = document.createElement('a');
+          link.href = href;
+          link.download = fileName;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          if (revokeAfter) {
+            setTimeout(() => URL.revokeObjectURL(href), 3000);
+          }
+        };
+
+        if (canvas.toBlob) {
+          await new Promise((resolve) => {
+            canvas.toBlob((blob) => {
+              if (blob) {
+                const url = URL.createObjectURL(blob);
+                triggerDownload(url, true);
+              } else {
+                triggerDownload(canvas.toDataURL('image/png'), false);
+              }
+              resolve();
+            }, 'image/png');
+          });
+        } else {
+          triggerDownload(canvas.toDataURL('image/png'), false);
+        }
+
+        if (btnResDownloadPassText) btnResDownloadPassText.textContent = '✓ Confirmation Downloaded!';
+        showToast('Confirmation pass saved to your device!');
+        setTimeout(() => {
+          if (btnResDownloadPassText) btnResDownloadPassText.textContent = 'Download Confirmation Pass';
+        }, 2500);
+      } catch (err) {
+        console.error('Download confirmation error:', err);
+        showToast('Could not download pass. Please take a screenshot.');
+        if (btnResDownloadPassText) btnResDownloadPassText.textContent = 'Download Confirmation Pass';
+      } finally {
+        if (btnResDownloadPass) btnResDownloadPass.disabled = false;
+      }
+    }
+
     if (btnResCloseModal) btnResCloseModal.addEventListener('click', closeReservationModal);
     if (btnResDone) btnResDone.addEventListener('click', closeReservationModal);
+    if (btnResDownloadPass) btnResDownloadPass.addEventListener('click', handleDownloadReservationPass);
 
     if (btnResProceed) btnResProceed.addEventListener('click', handleProceedReservation);
     if (btnResVerify) btnResVerify.addEventListener('click', handleVerifyAndBook);
