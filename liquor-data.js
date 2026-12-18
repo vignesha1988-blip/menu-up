@@ -9,7 +9,8 @@ window.liquorMenuData = [
     "categoryLabel": "Beer",
     "origin": "Domestic",
     "volume": "650ml",
-    "tax": "+ 14.5% VAT"
+    "tax": "+ 14.5% VAT",
+    "stockAwaited": true
   },
   {
     "id": 2,
@@ -89,7 +90,8 @@ window.liquorMenuData = [
     "categoryLabel": "Beer",
     "origin": "Domestic",
     "volume": "650ml",
-    "tax": "+ 14.5% VAT"
+    "tax": "+ 14.5% VAT",
+    "stockAwaited": true
   },
   {
     "id": 10,
@@ -109,7 +111,8 @@ window.liquorMenuData = [
     "categoryLabel": "Beer",
     "origin": "Domestic",
     "volume": "650ml",
-    "tax": "+ 14.5% VAT"
+    "tax": "+ 14.5% VAT",
+    "stockAwaited": true
   },
   {
     "id": 12,
@@ -149,7 +152,8 @@ window.liquorMenuData = [
     "categoryLabel": "Beer",
     "origin": "Domestic",
     "volume": "650ml",
-    "tax": "+ 14.5% VAT"
+    "tax": "+ 14.5% VAT",
+    "stockAwaited": true
   },
   {
     "id": 16,
@@ -189,7 +193,8 @@ window.liquorMenuData = [
     "categoryLabel": "Beer",
     "origin": "Domestic",
     "volume": "650ml",
-    "tax": "+ 14.5% VAT"
+    "tax": "+ 14.5% VAT",
+    "stockAwaited": true
   },
   {
     "id": 20,
@@ -239,7 +244,8 @@ window.liquorMenuData = [
     "categoryLabel": "Whisky",
     "origin": "Domestic",
     "volume": "1000ml",
-    "tax": "+ 14.5% VAT"
+    "tax": "+ 14.5% VAT",
+    "stockAwaited": true
   },
   {
     "id": 25,
@@ -259,7 +265,8 @@ window.liquorMenuData = [
     "categoryLabel": "Whisky",
     "origin": "Domestic",
     "volume": "750ml",
-    "tax": "+ 14.5% VAT"
+    "tax": "+ 14.5% VAT",
+    "stockAwaited": true
   },
   {
     "id": 27,
@@ -309,7 +316,8 @@ window.liquorMenuData = [
     "categoryLabel": "Whisky",
     "origin": "Domestic",
     "volume": "375ml",
-    "tax": "+ 14.5% VAT"
+    "tax": "+ 14.5% VAT",
+    "stockAwaited": true
   },
   {
     "id": 32,
@@ -329,7 +337,8 @@ window.liquorMenuData = [
     "categoryLabel": "Whisky",
     "origin": "Domestic",
     "volume": "1000ml",
-    "tax": "+ 14.5% VAT"
+    "tax": "+ 14.5% VAT",
+    "stockAwaited": true
   },
   {
     "id": 34,
@@ -349,7 +358,8 @@ window.liquorMenuData = [
     "categoryLabel": "Whisky",
     "origin": "Domestic",
     "volume": "750ml",
-    "tax": "+ 14.5% VAT"
+    "tax": "+ 14.5% VAT",
+    "stockAwaited": true
   },
   {
     "id": 36,
@@ -549,7 +559,8 @@ window.liquorMenuData = [
     "categoryLabel": "Brandy",
     "origin": "Domestic",
     "volume": "750ml",
-    "tax": "+ 14.5% VAT"
+    "tax": "+ 14.5% VAT",
+    "stockAwaited": true
   },
   {
     "id": 56,
@@ -639,7 +650,8 @@ window.liquorMenuData = [
     "categoryLabel": "Brandy",
     "origin": "Domestic",
     "volume": "750ml",
-    "tax": "+ 14.5% VAT"
+    "tax": "+ 14.5% VAT",
+    "stockAwaited": true
   },
   {
     "id": 65,
@@ -659,7 +671,8 @@ window.liquorMenuData = [
     "categoryLabel": "Brandy",
     "origin": "Domestic",
     "volume": "750ml",
-    "tax": "+ 14.5% VAT"
+    "tax": "+ 14.5% VAT",
+    "stockAwaited": true
   },
   {
     "id": 67,
@@ -759,7 +772,8 @@ window.liquorMenuData = [
     "categoryLabel": "Vodka",
     "origin": "Domestic",
     "volume": "750ml",
-    "tax": "+ 14.5% VAT"
+    "tax": "+ 14.5% VAT",
+    "stockAwaited": true
   },
   {
     "id": 77,
@@ -819,7 +833,8 @@ window.liquorMenuData = [
     "categoryLabel": "Vodka",
     "origin": "Imported",
     "volume": "750ml",
-    "tax": "+ 14.5% VAT"
+    "tax": "+ 14.5% VAT",
+    "stockAwaited": true
   },
   {
     "id": 83,

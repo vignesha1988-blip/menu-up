@@ -1604,6 +1604,31 @@
       border: 1px solid rgba(255, 255, 255, 0.18);
     }
 
+    .badge-stock-awaited {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.55);
+    }
+
+    .liquor-card.stock-awaited {
+      border-color: rgba(239, 68, 68, 0.35);
+      background: linear-gradient(180deg, rgba(40, 8, 13, 0.85) 0%, rgba(16, 2, 5, 0.96) 100%);
+    }
+
+    .liquor-card.stock-awaited .liquor-card-title {
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .liquor-card.stock-awaited .liquor-price-val {
+      color: rgba(247, 231, 169, 0.65);
+    }
+
     .liquor-card-body {
       display: flex;
       flex-direction: column;
@@ -3507,7 +3532,7 @@
     <p>Absolute Bar &amp; Lounge &bull; Enjoy your dining experience</p>
   </footer>
 
-  <script src="liquor-data.js?v=4"></script>
+  <script src="liquor-data.js?v=5"></script>
   <script>
     // Food Menu Pages (Visual Image Cards with WebP & JPG fallback)
     const menuPages = [
@@ -4121,7 +4146,7 @@
       const fragment = document.createDocumentFragment();
       filtered.forEach(item => {
         const card = document.createElement('div');
-        card.className = 'liquor-card';
+        card.className = item.stockAwaited ? 'liquor-card stock-awaited' : 'liquor-card';
 
         // Origin class & label
         let originBadgeClass = 'badge-origin-other';
@@ -4134,7 +4159,9 @@
 
         // WhatsApp inquiry prefill message
         const waMsg = encodeURIComponent(
-          `Hi Absolute Bar & Lounge, I would like to inquire about the availability of: ${item.name} (${formatPrice(item.price)} ${taxText}). Is this currently available?`
+          item.stockAwaited
+            ? `Hi Absolute Bar & Lounge, I noticed ${item.name} is currently marked Stock Awaited. When is it expected to be back in stock?`
+            : `Hi Absolute Bar & Lounge, I would like to inquire about the availability of: ${item.name} (${formatPrice(item.price)} ${taxText}). Is this currently available?`
         );
         const waLink = `https://wa.me/918110003883?text=${waMsg}`;
 
@@ -4144,6 +4171,7 @@
               <div class="liquor-badges-row">
                 <span class="badge-liquor-cat">${item.categoryLabel}</span>
                 <span class="${originBadgeClass}">${item.origin}</span>
+                ${item.stockAwaited ? '<span class="badge-stock-awaited">STOCK AWAITED</span>' : ''}
               </div>
               ${item.volume ? `<span class="liquor-card-meta">${item.volume}</span>` : ''}
             </div>
