@@ -2932,7 +2932,7 @@
         <button type="button" class="menu-toggle-btn active" id="btnFoodMenu" role="tab" aria-selected="true" aria-controls="foodMenuView">
           <span>🍽️</span>
           <span>Food Menu</span>
-          <span class="toggle-badge">14 Pages</span>
+          <span class="toggle-badge">16 Pages</span>
         </button>
         <button type="button" class="menu-toggle-btn" id="btnLiquorMenu" role="tab" aria-selected="false" aria-controls="liquorMenuView">
           <span>🍸</span>
@@ -2954,11 +2954,13 @@
       <button class="filter-chip active" data-category="all">All Items</button>
       <button class="filter-chip" data-category="veg-starters">Veg Starters</button>
       <button class="filter-chip" data-category="non-veg-starters">Non-Veg Starters</button>
-      <button class="filter-chip" data-category="soups-sizzlers">Soups &amp; Sizzlers</button>
-      <button class="filter-chip" data-category="salads">Salads</button>
+      <button class="filter-chip" data-category="soups-salads">Soups &amp; Salads</button>
       <button class="filter-chip" data-category="veg-main-course">Veg Main Course</button>
       <button class="filter-chip" data-category="non-veg-main-course">Non-Veg Main Course</button>
-      <button class="filter-chip" data-category="rice-breads">Rice &amp; Breads</button>
+      <button class="filter-chip" data-category="rice-noodles">Rice &amp; Noodles</button>
+      <button class="filter-chip" data-category="breads">Indian Breads</button>
+      <button class="filter-chip" data-category="sizzlers">Sizzlers</button>
+      <button class="filter-chip" data-category="egg">Egg Preparations</button>
       <button class="filter-chip" data-category="desserts">Desserts</button>
       <button class="filter-chip" data-category="beverages">Beverages</button>
     </div>
@@ -3019,7 +3021,7 @@
     <!-- Food Menu View -->
     <div id="foodMenuView">
       <div class="menu-stats">
-        <span id="pageCount">Showing all 14 pages</span>
+        <span id="pageCount">Showing all 16 pages</span>
         <span>Tap any page to view full screen</span>
       </div>
 
@@ -3536,20 +3538,22 @@
   <script>
     // Food Menu Pages (Visual Image Cards with WebP & JPG fallback)
     const menuPages = [
-      { id: 1, title: 'Veg Starters (Page 1)', category: 'veg-starters', categoryLabel: 'Veg Starters', file: 'Starters_Veg_Page_1.jpg', webp: 'Starters_Veg_Page_1.webp' },
-      { id: 2, title: 'Veg Starters (Page 2)', category: 'veg-starters', categoryLabel: 'Veg Starters', file: 'Starters_Veg_Page_2.jpg', webp: 'Starters_Veg_Page_2.webp' },
-      { id: 3, title: 'Non-Veg Starters (Part 1)', category: 'non-veg-starters', categoryLabel: 'Non-Veg Starters', file: 'NonVeg Starters.jpg', webp: 'NonVeg Starters.webp' },
-      { id: 4, title: 'Non-Veg Starters (Part 2)', category: 'non-veg-starters', categoryLabel: 'Non-Veg Starters', file: 'NonVeg Starters1.jpg', webp: 'NonVeg Starters1.webp' },
-      { id: 5, title: 'Non-Veg Starters (Part 3)', category: 'non-veg-starters', categoryLabel: 'Non-Veg Starters', file: 'NonVeg Starters2.jpg', webp: 'NonVeg Starters2.webp' },
-      { id: 6, title: 'Non-Veg Starters (Part 4)', category: 'non-veg-starters', categoryLabel: 'Non-Veg Starters', file: 'NonVeg Starters3.jpg', webp: 'NonVeg Starters3.webp' },
-      { id: 7, title: 'Soups & Sizzlers', category: 'soups-sizzlers', categoryLabel: 'Soups & Sizzlers', file: 'Soups_Sizzlers.jpg', webp: 'Soups_Sizzlers.webp' },
-      { id: 8, title: 'Salads', category: 'salads', categoryLabel: 'Salads', file: 'Salads.jpg', webp: 'Salads.webp' },
-      { id: 9, title: 'Veg Main Course', category: 'veg-main-course', categoryLabel: 'Veg Main Course', file: 'Veg Main Course.jpg', webp: 'Veg Main Course.webp' },
-      { id: 10, title: 'Non-Veg Main Course (Part 1)', category: 'non-veg-main-course', categoryLabel: 'Non-Veg Main Course', file: 'NVMC.jpg', webp: 'NVMC.webp' },
-      { id: 11, title: 'Non-Veg Main Course (Part 2)', category: 'non-veg-main-course', categoryLabel: 'Non-Veg Main Course', file: 'NVMC1.jpg', webp: 'NVMC1.webp' },
-      { id: 12, title: 'Rice & Breads', category: 'rice-breads', categoryLabel: 'Rice & Breads', file: 'RiceBreads.jpg', webp: 'RiceBreads.webp' },
-      { id: 13, title: 'Desserts', category: 'desserts', categoryLabel: 'Desserts', file: 'Dessert.jpg', webp: 'Dessert.webp' },
-      { id: 14, title: 'Beverages', category: 'beverages', categoryLabel: 'Beverages', file: 'Beverages.jpg', webp: 'Beverages.webp' }
+      { id: 1, title: 'Veg Starters (Page 1)', category: 'veg-starters', categoryLabel: 'Veg Starters', file: 'food-menu-01.jpg', webp: 'food-menu-01.webp' },
+      { id: 2, title: 'Veg Starters (Page 2)', category: 'veg-starters', categoryLabel: 'Veg Starters', file: 'food-menu-02.jpg', webp: 'food-menu-02.webp' },
+      { id: 3, title: 'Non-Veg Starters: Tandoori & Kebabs', category: 'non-veg-starters', categoryLabel: 'Non-Veg Starters', file: 'food-menu-03.jpg', webp: 'food-menu-03.webp' },
+      { id: 4, title: 'Non-Veg Starters: Chicken & Mutton', category: 'non-veg-starters', categoryLabel: 'Non-Veg Starters', file: 'food-menu-04.jpg', webp: 'food-menu-04.webp' },
+      { id: 5, title: 'Non-Veg Starters: Seafood', category: 'non-veg-starters', categoryLabel: 'Non-Veg Starters', file: 'food-menu-05.jpg', webp: 'food-menu-05.webp' },
+      { id: 6, title: 'Soups & Salads', category: 'soups-salads', categoryLabel: 'Soups & Salads', file: 'food-menu-06.jpg', webp: 'food-menu-06.webp' },
+      { id: 7, title: 'Veg Main Course', category: 'veg-main-course', categoryLabel: 'Veg Main Course', file: 'food-menu-07.jpg', webp: 'food-menu-07.webp' },
+      { id: 8, title: 'Non-Veg Main Course', category: 'non-veg-main-course', categoryLabel: 'Non-Veg Main Course', file: 'food-menu-08.jpg', webp: 'food-menu-08.webp' },
+      { id: 9, title: 'Rice & Biryani', category: 'rice-noodles', categoryLabel: 'Rice & Noodles', file: 'food-menu-09.jpg', webp: 'food-menu-09.webp' },
+      { id: 10, title: 'Fried Rice', category: 'rice-noodles', categoryLabel: 'Rice & Noodles', file: 'food-menu-10.jpg', webp: 'food-menu-10.webp' },
+      { id: 11, title: 'Noodles', category: 'rice-noodles', categoryLabel: 'Rice & Noodles', file: 'food-menu-11.jpg', webp: 'food-menu-11.webp' },
+      { id: 12, title: 'Indian Breads', category: 'breads', categoryLabel: 'Indian Breads', file: 'food-menu-12.jpg', webp: 'food-menu-12.webp' },
+      { id: 13, title: 'Sizzlers', category: 'sizzlers', categoryLabel: 'Sizzlers', file: 'food-menu-13.jpg', webp: 'food-menu-13.webp' },
+      { id: 14, title: 'Egg Preparations', category: 'egg', categoryLabel: 'Egg Preparations', file: 'food-menu-14.jpg', webp: 'food-menu-14.webp' },
+      { id: 15, title: 'Desserts', category: 'desserts', categoryLabel: 'Desserts', file: 'food-menu-15.jpg', webp: 'food-menu-15.webp' },
+      { id: 16, title: 'Beverages', category: 'beverages', categoryLabel: 'Beverages', file: 'food-menu-16.jpg', webp: 'food-menu-16.webp' }
     ];
 
     // State Variables
