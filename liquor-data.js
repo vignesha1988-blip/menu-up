@@ -158,7 +158,7 @@ window.liquorMenuData = [
   {
     "id": 16,
     "name": "KINGFISHER MAGNUM STRONG BEER (UB ARANVOYAL)-650ml",
-    "price": 170,
+    "price": 180,
     "category": "beer",
     "categoryLabel": "Beer",
     "origin": "Domestic",
